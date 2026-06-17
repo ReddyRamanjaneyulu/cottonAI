@@ -1,57 +1,73 @@
 export const diseases = [
   {
-    name: "Bacterial Blight",
-    image: "/images/bacterial.jpg",
-    severity: "High",
-    symptoms: [
-      "Angular brown spots",
-      "Leaf drying"
-    ],
-    treatment: [
-      "Copper oxychloride spray",
-      "Remove infected leaves"
-    ]
-  },
-
-  {
-    name: "Fusarium Wilt",
-    image: "/images/fusarium.jpg",
-    severity: "High",
-    symptoms: [
-      "Yellow leaves",
-      "Wilting"
-    ],
-    treatment: [
-      "Improve drainage",
-      "Use resistant varieties"
-    ]
-  },
-
-  {
-    name: "Verticillium Wilt",
-    image: "/images/verticillium.jpg",
+    name: "Alternaria Leaf Spot",
+    image: "/images/diseases/aug_alternaria_(1).png",
     severity: "Medium",
+
     symptoms: [
-      "Leaf scorch",
-      "Wilting"
+      "Brown circular spots on leaves",
+      "Yellow halo around lesions",
+      "Premature leaf drop"
     ],
+
     treatment: [
-      "Crop rotation",
+      "Apply recommended fungicide",
+      "Remove infected leaves",
+      "Maintain field sanitation"
+    ]
+  },
+
+  {
+    name: "Bacterial Blight",
+    image: "/images/diseases/aug_bacterial_(1).png",
+    severity: "High",
+
+    symptoms: [
+      "Angular leaf spots",
+      "Brown lesions",
+      "Leaf drying and curling"
+    ],
+
+    treatment: [
+      "Use disease-free seeds",
+      "Apply copper-based bactericide",
       "Remove infected plants"
     ]
   },
 
   {
-    name: "Alternaria Leaf Spot",
-    image: "/images/alternaria.jpg",
-    severity: "Medium",
+    name: "Fusarium Wilt",
+    image: "/images/diseases/aug_fusarium_(1).png",
+    severity: "High",
+
     symptoms: [
-      "Brown spots",
-      "Leaf lesions"
+      "Yellowing of leaves",
+      "Wilting of plant",
+      "Stunted growth"
     ],
+
     treatment: [
-      "Mancozeb spray",
-      "Improve airflow"
+      "Crop rotation",
+      "Use resistant varieties",
+      "Improve soil drainage"
+    ]
+  },
+
+  {
+    name: "Verticillium Wilt",
+    image: "/images/diseases/aug_verticillium_(3).png",
+    severity: "High",
+
+    symptoms: [
+      "Leaf scorch",
+      "Wilting during daytime",
+      "Discoloration of vascular tissue"
+    ],
+
+    treatment: [
+      "Remove infected plants",
+      "Use resistant varieties",
+      "Maintain healthy soil"
     ]
   }
 ];

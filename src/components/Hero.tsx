@@ -26,9 +26,13 @@ export default function Hero() {
           transition={{ duration: 0.8 }}
           className="text-6xl md:text-8xl font-black"
         >
-          CottonAI
-        </motion.h1>
-
+      
+        <h1 className="text-7xl font-black">
+         Cotton
+        <span className="text-green-600">
+          AI
+         </span>
+         </h1>
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

@@ -23,3 +23,5 @@ dist-ssr
 *.sln
 *.sw?
 .env
+node-v22.22.3-linux-x64/
+node-v22.22.3-linux-x64.tar.xz

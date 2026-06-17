@@ -1,8 +1,14 @@
 @import "tailwindcss";
 
-body {
-  margin: 0;
-  background: #020617;
-  color: white;
+body body {
+   margin: 0;
+   background: linear-gradient(
+    90deg,
+    #eef8f0 0%,
+    #f8faf8 50%,
+    #eef8f0 100%
+  );
+
+  color: #0f172a;
   font-family: Inter, sans-serif;
 }

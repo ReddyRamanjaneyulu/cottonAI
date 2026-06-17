@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { api } from "../services/api";
+import Navbar from "../components/Navbar";
+import jsPDF from "jspdf";
 
 import {
   Chart as ChartJS,
@@ -7,7 +9,7 @@ import {
   LinearScale,
   BarElement,
   Tooltip,
-  Legend
+  Legend,
 } from "chart.js";
 
 import { Bar } from "react-chartjs-2";
@@ -33,16 +35,11 @@ export default function Detection() {
 
     if (!file) return;
 
-    console.log("Selected file:", file);
-
     setImage(file);
     setPreview(URL.createObjectURL(file));
   };
 
   const predict = async () => {
-    console.log("Predict button clicked");
-    console.log("Image:", image);
-
     if (!image) {
       alert("Please select an image first");
       return;
@@ -54,8 +51,6 @@ export default function Detection() {
     try {
       setLoading(true);
 
-      console.log("Sending request...");
-
       const response = await api.post(
         "/predict",
         formData,
@@ -66,244 +61,432 @@ export default function Detection() {
         }
       );
 
-      console.log("Response:", response.data);
-
       setResult(response.data);
-    } catch (error: any) {
-      console.error("API Error:", error);
-
-      if (error.response) {
-        console.log("Status:", error.response.status);
-        console.log("Data:", error.response.data);
-      }
-
+    } catch (error) {
+      console.error(error);
       alert("Prediction failed");
     } finally {
       setLoading(false);
     }
   };
 
+  const downloadReport = () => {
+    if (!result) return;
+
+    const doc = new jsPDF();
+
+    doc.setFontSize(20);
+    doc.text("CottonAI Disease Report", 20, 20);
+
+    doc.setFontSize(12);
+
+    doc.text(
+      `Disease: ${result.prediction}`,
+      20,
+      40
+    );
+
+    doc.text(
+      `Confidence: ${result.confidence}%`,
+      20,
+      50
+    );
+
+    doc.text(
+      `Severity: ${
+        result.treatment?.severity || "Unknown"
+      }`,
+      20,
+      60
+    );
+
+    doc.text(
+      `Description: ${
+        result.treatment?.description || ""
+      }`,
+      20,
+      80
+    );
+
+    doc.text(
+      `Symptoms: ${
+        result.treatment?.symptoms || ""
+      }`,
+      20,
+      100
+    );
+
+    let y = 120;
+
+    result.treatment?.treatments?.forEach(
+      (item: string) => {
+        doc.text(`• ${item}`, 25, y);
+        y += 10;
+      }
+    );
+
+    doc.save(
+      `${result.prediction}-report.pdf`
+    );
+  };
+
   return (
-    <div className="min-h-screen bg-slate-950 text-white p-8">
-      <div className="max-w-6xl mx-auto">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-green-50">
+      <Navbar />
 
-        <h1 className="text-5xl font-bold mb-10">
-          Cotton Disease Detection
-        </h1>
+      <div className="pt-32 px-8">
+        <div className="text-center mb-16">
+          <h1 className="text-6xl font-black text-slate-900">
+            Cotton Disease Detection
+          </h1>
 
-        <div className="grid md:grid-cols-2 gap-8">
+          <p className="mt-4 text-slate-500 text-xl">
+            Upload a cotton leaf image and let AI
+            analyze it instantly.
+          </p>
+        </div>
 
-          {/* Upload Card */}
-          <div className="bg-white/5 p-6 rounded-3xl border border-white/10">
-
-            <label
+        <div className="max-w-7xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-8">
+            {/* Upload Card */}
+            <div
               className="
-              block
-              p-10
-              border-2
-              border-dashed
-              border-green-500
-              rounded-2xl
-              text-center
-              cursor-pointer
-              hover:bg-green-500/10
+              bg-white
+              p-8
+              rounded-[32px]
+              shadow-xl
+              border
+              border-green-100
               "
             >
-              <input
-                type="file"
-                accept="image/*"
-                onChange={handleImage}
-                className="hidden"
-              />
+              <label
+                className="
+                block
+                p-16
+                border-2
+                border-dashed
+                border-green-500
+                rounded-3xl
+                text-center
+                cursor-pointer
+                hover:bg-green-50
+                transition
+                "
+              >
+                <div className="text-8xl mb-6">
+                  🌿
+                </div>
 
-              📷 Upload Cotton Leaf Image
-            </label>
+                <h3 className="text-2xl font-bold text-slate-900">
+                  Upload Cotton Leaf
+                </h3>
 
-            {preview && (
-              <img
-                src={preview}
-                alt="Preview"
+                <p className="mt-3 text-slate-500">
+                  Click here to upload image
+                </p>
+
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleImage}
+                  className="hidden"
+                />
+              </label>
+
+              {preview && (
+                <img
+                  src={preview}
+                  alt="Preview"
+                  className="
+                  mt-6
+                  w-full
+                  h-96
+                  object-cover
+                  rounded-2xl
+                  "
+                />
+              )}
+
+              <button
+                onClick={predict}
+                disabled={loading}
                 className="
                 mt-6
                 w-full
-                h-96
-                object-cover
+                py-4
+                bg-green-600
+                hover:bg-green-700
+                text-white
                 rounded-2xl
+                font-bold
+                shadow-lg
+                transition
+                disabled:opacity-50
                 "
-              />
-            )}
+              >
+                {loading
+                  ? "Analyzing..."
+                  : "Analyze Leaf"}
+              </button>
+            </div>
 
-            <button
-              onClick={predict}
-              disabled={loading}
+            {/* Results Card */}
+            <div
               className="
-              mt-6
-              w-full
-              py-4
-              bg-green-600
-              rounded-2xl
-              font-bold
-              hover:bg-green-500
-              disabled:opacity-50
+              bg-white
+              p-8
+              rounded-[32px]
+              shadow-2xl
+              border
+              border-green-100
               "
             >
-              {loading
-                ? "Analyzing..."
-                : "Analyze Leaf"}
-            </button>
-
-          </div>
-
-          {/* Results Card */}
-          <div className="bg-white/5 p-6 rounded-3xl border border-white/10">
-
-            {!result && !loading && (
-              <h2 className="text-slate-400">
-                Upload a cotton leaf image and click Analyze.
-              </h2>
-            )}
-
-            {loading && (
-              <h2 className="text-2xl">
-                Analyzing...
-              </h2>
-            )}
-
-            {result && (
-  <>
-    {result.prediction === "Not a Cotton Leaf" ? (
-
-      <div className="bg-red-500/10 border border-red-500 rounded-2xl p-6">
-
-        <h2 className="text-3xl font-bold text-red-400">
-          Not a Cotton Leaf
-        </h2>
-
-        <p className="mt-4">
-          Please upload a clear cotton leaf image.
-        </p>
-
-        <p className="mt-2">
-          Confidence: {result.confidence}%
-        </p>
-
-      </div>
-
-    ) : (
-
-      <>
-        <h2 className="text-4xl font-bold text-green-400">
-          {result.prediction}
-        </h2>
-
-        <p className="mt-4 text-xl">
-          Confidence: {result.confidence}%
-        </p>
-
-        <div className="mt-4">
-
-          <span
-            className={`
-              px-4 py-2 rounded-full text-sm font-semibold
-              ${
-                result.treatment?.severity === "High"
-                  ? "bg-red-500/20 text-red-400"
-                  : result.treatment?.severity === "Medium"
-                  ? "bg-yellow-500/20 text-yellow-400"
-                  : "bg-green-500/20 text-green-400"
-              }
-            `}
-          >
-            {result.treatment?.severity || "Unknown"} Severity
-          </span>
-
-        </div>
-
-        <p className="mt-6">
-          {result.treatment?.description}
-        </p>
-
-        <p className="mt-4">
-          {result.treatment?.symptoms}
-        </p>
-
-        {result.treatment?.treatments && (
-
-          <>
-            <h3 className="mt-6 text-xl font-semibold">
-              Recommended Treatments
-            </h3>
-
-            <ul className="mt-3 list-disc list-inside">
-
-              {result.treatment.treatments.map(
-                (
-                  item: string,
-                  idx: number
-                ) => (
-
-                  <li key={idx}>
-                    {item}
-                  </li>
-
-                )
+              {!result && !loading && (
+                <h2 className="text-slate-400">
+                  Upload a cotton leaf image and
+                  click Analyze.
+                </h2>
               )}
 
-            </ul>
+              {loading && (
+                <div className="text-center py-20">
+                  <div
+                    className="
+                    w-16
+                    h-16
+                    border-4
+                    border-green-200
+                    border-t-green-600
+                    rounded-full
+                    animate-spin
+                    mx-auto
+                    "
+                  />
 
-          </>
+                  <h2 className="mt-6 text-2xl font-bold text-slate-900">
+                    AI is analyzing...
+                  </h2>
+                </div>
+              )}
 
-        )}
+              {result && (
+                <>
+                  {result.prediction ===
+                  "Not a Cotton Leaf" ? (
+                    <div className="bg-red-50 border border-red-200 rounded-2xl p-6">
+                      <h2 className="text-3xl font-bold text-red-500">
+                        Not a Cotton Leaf
+                      </h2>
 
-        {result?.all_probs && (
+                      <p className="mt-4">
+                        Please upload a clear cotton
+                        leaf image.
+                      </p>
 
-          <div className="mt-10">
+                      <p className="mt-2">
+                        Confidence:
+                        {" "}
+                        {result.confidence}%
+                      </p>
+                    </div>
+                  ) : (
+                    <>
+                      <div className="text-6xl mb-4">
+                        ✅
+                      </div>
 
-            <h3 className="text-xl font-semibold mb-4">
-              Prediction Confidence
-            </h3>
+                      <h2 className="text-5xl font-black text-green-600">
+                        {result.prediction}
+                      </h2>
 
-            <Bar
-              data={{
-                labels: result.all_probs.map(
-                  (p: any) => p.class
-                ),
-                datasets: [
-                  {
-                    label: "Confidence %",
-                    data: result.all_probs.map(
-                      (p: any) => p.prob
-                    ),
-                  },
-                ],
-              }}
-              options={{
-                responsive: true,
-                plugins: {
-                  legend: {
-                    display: true,
-                  },
-                },
-              }}
-            />
+                      <p className="mt-4 text-xl font-semibold">
+                        Confidence:
+                        {" "}
+                        {result.confidence}%
+                      </p>
 
+                      {/* Progress */}
+                      <div className="mt-4">
+                        <div className="flex justify-between text-sm mb-2">
+                          <span>
+                            Confidence
+                          </span>
+
+                          <span>
+                            {result.confidence}%
+                          </span>
+                        </div>
+
+                        <div className="w-full bg-slate-200 rounded-full h-4">
+                          <div
+                            className="bg-green-600 h-4 rounded-full transition-all duration-700"
+                            style={{
+                              width: `${result.confidence}%`,
+                            }}
+                          />
+                        </div>
+                      </div>
+
+                      {/* Severity */}
+                      <div className="mt-5">
+                        <span
+                          className={`
+                          px-4 py-2 rounded-full text-sm font-semibold
+                          ${
+                            result.treatment?.severity === "High"
+                              ? "bg-red-100 text-red-600"
+                              : result.treatment?.severity === "Medium"
+                              ? "bg-yellow-100 text-yellow-600"
+                              : "bg-green-100 text-green-600"
+                          }
+                          `}
+                        >
+                          {result.treatment?.severity ||
+                            "Unknown"}{" "}
+                          Severity
+                        </span>
+                      </div>
+
+                      {/* Description */}
+                      <div className="mt-6 bg-slate-50 p-5 rounded-2xl">
+                        <h3 className="font-bold mb-2">
+                          Disease Description
+                        </h3>
+
+                        <p>
+                          {result.treatment?.description}
+                        </p>
+                      </div>
+
+                      {/* Symptoms */}
+                      <div className="mt-4 bg-slate-50 p-5 rounded-2xl">
+                        <h3 className="font-bold mb-2">
+                          Symptoms
+                        </h3>
+
+                        <p>
+                          {result.treatment?.symptoms}
+                        </p>
+                      </div>
+
+                      {/* Treatments */}
+                      {result.treatment
+                        ?.treatments && (
+                        <>
+                          <h3 className="mt-6 text-xl font-semibold">
+                            Recommended
+                            Treatments
+                          </h3>
+
+                          <div className="mt-4 space-y-3">
+                            {result.treatment.treatments.map(
+                              (
+                                item: string,
+                                idx: number
+                              ) => (
+                                <div
+                                  key={idx}
+                                  className="
+                                  bg-green-50
+                                  p-4
+                                  rounded-xl
+                                  border
+                                  border-green-100
+                                  "
+                                >
+                                  ✅ {item}
+                                </div>
+                              )
+                            )}
+                          </div>
+                        </>
+                      )}
+
+                      <div className="mt-6 text-sm text-slate-500">
+                        Generated on:{" "}
+                        {new Date().toLocaleString()}
+                      </div>
+
+                      <button
+                        onClick={downloadReport}
+                        className="
+                        mt-6
+                        w-full
+                        py-4
+                        bg-gradient-to-r
+                        from-blue-600
+                        to-indigo-600
+                        text-white
+                        rounded-2xl
+                        font-bold
+                        shadow-lg
+                        hover:scale-[1.02]
+                        transition-all
+                        duration-300
+                        "
+                      >
+                        📄 Download Report
+                      </button>
+
+                      {/* Chart */}
+                      {result?.all_probs && (
+                        <div className="mt-10">
+                          <h3 className="text-xl font-semibold mb-4">
+                            Prediction
+                            Confidence
+                          </h3>
+
+                          <Bar
+                            data={{
+                              labels:
+                                result.all_probs.map(
+                                  (p: any) =>
+                                    p.class
+                                ),
+                              datasets: [
+                                {
+                                  label:
+                                    "Confidence %",
+                                  data:
+                                    result.all_probs.map(
+                                      (
+                                        p: any
+                                      ) =>
+                                        p.prob
+                                    ),
+                                  backgroundColor:
+                                    "#16a34a",
+                                },
+                              ],
+                            }}
+                            options={{
+                              responsive:
+                                true,
+                              plugins: {
+                                legend: {
+                                  display:
+                                    false,
+                                },
+                              },
+                              scales: {
+                                y: {
+                                  beginAtZero:
+                                    true,
+                                  max: 100,
+                                },
+                              },
+                            }}
+                          />
+                        </div>
+                      )}
+                    </>
+                  )}
+                </>
+              )}
+            </div>
           </div>
-
-        )}
-
-      </>
-
-    )}
-
-  </>
-)}
-
-          </div>
-
         </div>
-
       </div>
-
     </div>
   );
 }
