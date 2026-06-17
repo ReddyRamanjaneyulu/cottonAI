@@ -21,18 +21,14 @@ export default function Hero() {
       <div className="relative z-10 text-center max-w-5xl">
 
         <motion.h1
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-6xl md:text-8xl font-black"
-        >
-      
-        <h1 className="text-7xl font-black">
-         Cotton
-        <span className="text-green-600">
-          AI
-         </span>
-         </h1>
+  initial={{ opacity: 0, y: 40 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.8 }}
+  className="text-7xl font-black"
+>
+  Cotton
+  <span className="text-green-600">AI</span>
+</motion.h1>
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
