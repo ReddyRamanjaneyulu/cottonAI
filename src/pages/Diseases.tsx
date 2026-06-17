@@ -14,7 +14,7 @@ export default function Diseases() {
 
       <Navbar />
 
-      <div className="max-w-7xl mx-auto px-8 pt-32">
+      <div className="max-w-7xl mx-auto px-4 md:px-8 pt-32">
 
         {/* Header */}
         <div className="text-center">

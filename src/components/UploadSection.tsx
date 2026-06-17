@@ -7,7 +7,7 @@ export default function UploadSection() {
 
   return (
 
-    <section className="py-32 px-6">
+    <section className="py-16 md:py-32 px-6">
 
       <div className="max-w-4xl mx-auto">
 

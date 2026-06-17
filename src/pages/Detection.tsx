@@ -134,7 +134,7 @@ export default function Detection() {
     <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-green-50">
       <Navbar />
 
-      <div className="pt-32 px-8">
+      <div className="pt-32 px-4 md:px-8">
         <div className="text-center mb-16">
           <h1 className="text-6xl font-black text-slate-900">
             Cotton Disease Detection
@@ -173,7 +173,7 @@ export default function Detection() {
                 transition
                 "
               >
-                <div className="text-8xl mb-6">
+                <div className="text-5xl md:text-8xl mb-6">
                   🌿
                 </div>
 

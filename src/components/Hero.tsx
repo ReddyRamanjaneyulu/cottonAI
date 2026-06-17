@@ -24,7 +24,7 @@ export default function Hero() {
   initial={{ opacity: 0, y: 40 }}
   animate={{ opacity: 1, y: 0 }}
   transition={{ duration: 0.8 }}
-  className="text-7xl font-black"
+  className="text-4xl md:text-7xl font-black"
 >
   Cotton
   <span className="text-green-600">AI</span>
@@ -53,7 +53,7 @@ export default function Hero() {
           <button
             onClick={() => navigate("/detect")}
             className="
-              px-8
+              px-4 md:px-8
               py-4
               rounded-2xl
               bg-green-600
@@ -66,7 +66,7 @@ export default function Hero() {
 
           <button
             className="
-              px-8
+              px-4 md:px-8
               py-4
               rounded-2xl
               border

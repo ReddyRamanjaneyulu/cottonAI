@@ -23,7 +23,7 @@ const diseases = [
 
 export default function DiseaseGallery() {
   return (
-    <section className="py-32 px-6">
+    <section className="py-16 md:py-32 px-6">
 
       <div className="max-w-7xl mx-auto">
 

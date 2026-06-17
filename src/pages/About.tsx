@@ -7,13 +7,13 @@ export default function About() {
 
       <Navbar />
 
-      <div className="max-w-6xl mx-auto px-8 pt-32">
+      <div className="max-w-6xl mx-auto px-4 md:px-8 pt-32">
 
         {/* Hero Section */}
 
         <div className="text-center">
 
-          <div className="text-8xl mb-6">
+          <div className="text-5xl md:text-8xl mb-6">
             🌿
           </div>
 

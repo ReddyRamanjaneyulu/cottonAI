@@ -87,7 +87,7 @@ const startListening = () => {
     <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-green-50">
       <Navbar />
 
-      <div className="pt-32 px-8">
+      <div className="pt-32 px-4 md:px-8">
         <div className="max-w-5xl mx-auto">
           
           {/* Header */}
@@ -254,7 +254,7 @@ const startListening = () => {
                 type="submit"
                 disabled={loading}
                 className="
-                px-8
+                px-4 md:px-8
                 py-4
                 bg-green-600
                 hover:bg-green-700

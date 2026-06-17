@@ -15,7 +15,7 @@ export default function Home() {
 
       {/* Hero */}
 
-      <section className="pt-40 pb-24 px-8 relative overflow-hidden">
+      <section className="pt-40 pb-24 px-4 md:px-8 relative overflow-hidden">
 
         <div
           className="
@@ -54,7 +54,7 @@ export default function Home() {
             🌱 AI Powered Agriculture Platform
           </span>
 
-          <h1 className="mt-8 text-6xl md:text-8xl font-black text-slate-900">
+          <h1 className="mt-8 text-6xl md:text-5xl md:text-8xl font-black text-slate-900">
             Cotton
             <span className="text-green-600">
               AI
@@ -77,7 +77,7 @@ export default function Home() {
             <button
               onClick={() => navigate("/detect")}
               className="
-              px-8
+              px-4 md:px-8
               py-4
               rounded-2xl
               bg-green-600
@@ -93,7 +93,7 @@ export default function Home() {
             <button
               onClick={() => navigate("/weather")}
               className="
-              px-8
+              px-4 md:px-8
               py-4
               rounded-2xl
               border
@@ -113,7 +113,7 @@ export default function Home() {
 
       {/* Quick Access */}
 
-      <section className="pb-24 px-8">
+      <section className="pb-24 px-4 md:px-8">
 
         <div className="max-w-7xl mx-auto">
 
@@ -231,7 +231,7 @@ export default function Home() {
 
       <Stats />
 
-      <section className="py-24 px-8">
+      <section className="py-24 px-4 md:px-8">
 
   <div className="max-w-7xl mx-auto">
 
@@ -299,7 +299,7 @@ export default function Home() {
 
 </section>
 
-<section className="py-24 px-8">
+<section className="py-24 px-4 md:px-8">
 
   <div className="max-w-7xl mx-auto">
 
@@ -386,7 +386,7 @@ export default function Home() {
 </section>
 
 
-<section className="py-24 px-8">
+<section className="py-24 px-4 md:px-8">
 
   <div className="max-w-7xl mx-auto">
 
@@ -472,7 +472,7 @@ export default function Home() {
 
           <div className="bg-green-50 rounded-2xl p-10 text-center">
 
-            <div className="text-7xl">
+            <div className="text-4xl md:text-7xl">
               🌿
             </div>
 
@@ -500,7 +500,7 @@ export default function Home() {
 
 </section>
 
-<section className="py-24 px-8">
+<section className="py-24 px-4 md:px-8">
 
   <div className="max-w-7xl mx-auto">
 
@@ -570,7 +570,7 @@ export default function Home() {
 
       {/* Testimonials */}
 
-      <section className="py-24 px-8">
+      <section className="py-24 px-4 md:px-8">
 
         <div className="max-w-7xl mx-auto bg-gradient-to-r from-slate-950 to-slate-900 rounded-[40px] p-16 text-white">
 
